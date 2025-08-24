@@ -1,0 +1,38 @@
+<section class="card shadow-lg p-5 login-card">
+  <div class="text-center mb-4">
+    <h2 class="display-6 fw-bold text-primary">SIGN IN</h2>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="mb-4">
+      <label for="staffNumber" class="form-label fw-semibold">Staff Number</label>
+      <input id="staffNumber"
+             type="text"
+             formControlName="staffNumber"
+             class="form-control form-control-lg"
+             placeholder="e.g. SC12345"
+             autocomplete="username"
+             (keyup.enter)="onSubmit()" />
+
+      @if (staffNumberCtrl?.touched && staffNumberCtrl?.hasError('required')) {
+        <div class="invalid-feedback d-block">Staff Number is required.</div>
+      }
+      @if (staffNumberCtrl?.touched && staffNumberCtrl?.hasError('minlength')) {
+        <div class="invalid-feedback d-block">Minimum 3 characters.</div>
+      }
+    </div>
+
+    <button class="btn btn-primary btn-lg w-100 fw-bold py-3"
+            type="submit"
+            [disabled]="loading()" [attr.aria-busy]="loading()">
+      {{ loading() ? 'Signing in…' : 'Login' }}
+    </button>
+
+    @if (errorMsg()) {
+      <div class="alert alert-danger mt-4 mb-0">{{ errorMsg() }}</div>
+    }
+  </form>
+
+  <a class="d-block mt-4 text-center fw-semibold text-decoration-none text-primary"
+     routerLink="/">← Back to Home</a>
+</section>

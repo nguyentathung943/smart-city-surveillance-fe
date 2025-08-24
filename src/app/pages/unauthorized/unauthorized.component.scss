@@ -1,0 +1,49 @@
+.unauthorized-wrap {
+  max-width: 500px;
+  margin: 4rem auto;
+  padding: 2rem;
+  text-align: center;
+  background: #1c1c1c;
+  color: #f0f0f0;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  font-family: system-ui, sans-serif;
+
+  .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    margin: 0 0 .5rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ff5c5c;
+  }
+
+  p {
+    margin: 0.25rem 0;
+    font-size: 1rem;
+    color: #ccc;
+  }
+
+  .sub {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    background: #2f6fed;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #1e53c6;
+    }
+  }
+}

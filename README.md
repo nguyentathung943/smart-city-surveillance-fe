@@ -1,59 +1,111 @@
-# SmartCitySurveillanceFe
+# 🌆 Smart City Surveillance (SCS)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.4.
+> 🚨 A **.NET 8 + Angular** full-stack system for managing facilities, cameras, incidents, and security staff in a smart city context.
 
-## Development server
+---
 
-To start a local development server, run:
+## ⚡ Technologies
 
-```bash
-ng serve
-```
+* ⚙️ **Angular 20**
+* 🎨 **Bootstrap 5 + SCSS**
+* 🔗 **Angular Router** (lazy routes, guards, role-based access)
+* 📡 **HttpClient** → integrated with JWT from backend
+* 🧪 **Jasmine + Karma + TestBed** → unit testing
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## ▶️ Run Frontend
+1. Install dependencies:
 
-## Code scaffolding
+   ```bash
+   npm install
+   ```
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+2. Start development server:
 
-```bash
-ng generate component component-name
-```
+   ```bash
+   ng serve
+   ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+   👉 App runs on **[http://localhost:4200/](http://localhost:4200/) by default**
+---
 
-```bash
-ng generate --help
-```
+## 🧪 Testing
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Run all frontend unit tests:
 
 ```bash
-ng test
+npm run test
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## 🔐 Role-Based Access Control (RBAC)
 
-```bash
-ng e2e
-```
+| Role            | Permissions ✅                                                                 |
+|-----------------|--------------------------------------------------------------------------------|
+| 👨‍💼 **Operator**     | • View **all Facilities** <br> • View **all Incidents** <br> • Stream **all Cameras** <br> • **Report Incidents** |
+| 👮 **Security Guard** | • Stream **only assigned Cameras** <br> • **Upload Attachments** for assigned Incidents <br> • View **only assigned Attachments** |
+| 🚫 **Unauthorized**  | • Redirected automatically to **`/unauthorized`** page 🚷 |
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 📦 Components & Features  
+
+Here are the main **Angular UI Modules** in **Smart City Surveillance (SCS) Frontend**:  
+
+---
+
+### 🏠 **HomeComponent**  
+✨ Entry point with a **welcome message** and basic navigation.  
+
+---
+
+### 🔑 **LoginComponent**  
+🔹 Staff login form using **staffNumber**.  
+🔹 Handles authentication and redirects authenticated users.  
+
+---
+
+### 🚫 **UnauthorizedComponent**  
+🚷 Displays **Access Denied** message.  
+🔹 Redirect target for unauthorized routes.  
+
+---
+
+### 🏢 **FacilityDashboard** / **FacilityCard**  
+🏬 Displays list of **facilities**.  
+📌 FacilityCard shows:  
+- **Facility name**  
+- **Address**  
+- **Camera count**  
+
+---
+
+### 🎥 **CameraListByFacility** / **CameraListByStaff**  
+📷 List of cameras either:  
+- By **Facility**  
+- By **Assigned Staff**  
+
+---
+
+### 📡 **HlsPlayerComponent** / **ReportIncidentModalComponent**  
+🎞️ Video streaming with **HLS.js** integration.  
+📝 Operators can **report incidents** directly from the camera view.  
+
+---
+
+### 🚨 **IncidentDashboardComponent**  
+📊 Displays **incident table** with:  
+- Camera  
+- Type  
+- Instruction  
+- Created Date  
+- **Status**: 🔶 Assigning Staff / ✅ Dispatched  
+
+---
+
+### 📋 **IncidentDetailComponent** / **IncidentAttachmentGridComponent**  
+🕵️ Shows **detailed incident info**.  
+📎 Attachment Grid allows:  
+- Listing all **attachments**  
+- SecurityGuard to **upload images/videos ≤ 10MB**

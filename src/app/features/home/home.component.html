@@ -1,0 +1,9 @@
+<section class="home d-flex flex-column justify-content-center align-items-center">
+  @if (!isAuthenticated()) {
+    <h1>Welcome to <span>Smart City Surveillance</span></h1>
+    <p class="lead">Please log in to continue and manage your facilities and cameras.</p>
+  } @else {
+    <h1>Hello, <span>{{ staffName }}</span>!</h1>
+    <p class="lead">Welcome back!</p>
+  }
+</section>

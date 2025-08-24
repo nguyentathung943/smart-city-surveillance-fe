@@ -1,0 +1,66 @@
+@if (isOpen) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="reportTitle" [attr.aria-busy]="loading() ? 'true' : 'false'">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h2 id="reportTitle" class="modal-title h5 mb-0">Report Incident</h2>
+          <button type="button" class="btn-close" aria-label="Close" (click)="close(false)"></button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="modal-body">
+            @let f = form.controls;
+
+            <div class="mb-3">
+              <label for="incidentTypeName" class="form-label">Incident type</label>
+              <input id="incidentTypeName"
+                     type="text"
+                     class="form-control"
+                     [class.is-invalid]="f.incidentTypeName.touched && f.incidentTypeName.invalid"
+                     formControlName="incidentTypeName"
+                     [disabled]="loading()"
+                     placeholder="e.g. Tamper, Intrusion, Vandalism" />
+              <div class="invalid-feedback" [class.d-block]="f.incidentTypeName.touched && f.incidentTypeName.invalid">
+                Please enter at least 3 characters.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="instruction" class="form-label">Instruction</label>
+              <textarea id="instruction"
+                        rows="4"
+                        class="form-control"
+                        [class.is-invalid]="f.instruction.touched && f.instruction.invalid"
+                        formControlName="instruction"
+                        [disabled]="loading()"
+                        placeholder="Provide handling instructions…"></textarea>
+              <div class="invalid-feedback" [class.d-block]="f.instruction.touched && f.instruction.invalid">
+                Please enter at least 5 characters.
+              </div>
+            </div>
+
+            @if (errorMsg()) {
+              <div class="alert alert-danger mb-0">{{ errorMsg() }}</div>
+            }
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" (click)="close(false)" [disabled]="loading()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="loading() || form.invalid">
+              @if (!loading()) {
+                <span>Report</span>
+              } @else {
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <span>Submitting…</span>
+              }
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop fade show" (click)="close(false)"></div>
+}

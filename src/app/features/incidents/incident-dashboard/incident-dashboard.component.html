@@ -1,0 +1,64 @@
+<div class="container my-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="h4 mb-0">Incidents</h2>
+    <button class="btn btn-outline-secondary" (click)="reload()" [disabled]="loading()">Reload</button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="d-flex align-items-center gap-2 text-muted">
+      <div class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></div>
+      <span>Loading…</span>
+    </div>
+  } @else {
+    @if (rows().length === 0) {
+      <div class="text-center text-body-secondary py-5">
+        <div class="fs-2 mb-2">📭</div>
+        <div class="h5 mb-1 text-body">No incidents</div>
+      </div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Camera</th>
+              <th scope="col">Type</th>
+              <th scope="col">Instruction</th>
+              <th scope="col">Created (UTC)</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (i of rows(); track i.id) {
+              <tr>
+                <th scope="row">{{ i.id }}</th>
+                <td class="text-truncate" style="max-width: 160px">{{ i.cameraName || i.cameraId }}</td>
+                <td>{{ i.incidentTypeName }}</td>
+                <td class="text-truncate" style="max-width: 240px">{{ i.instruction }}</td>
+                <td>{{ i.createdUtc | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+                <td>
+                  @if (i.assignedGuardStaffId == null) {
+                    <span class="badge rounded-pill text-bg-warning">Assigning Staff</span>
+                  } @else {
+                    <div class="d-flex flex-column">
+                      <span class="badge rounded-pill text-bg-success w-fit">Dispatched</span>
+                      <small class="text-muted">→ {{ i.assignedStaffName }}</small>
+                    </div>
+                  }
+                </td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-primary" [routerLink]="['/incidents', i.id]">View details</a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</div>

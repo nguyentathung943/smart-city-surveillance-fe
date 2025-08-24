@@ -1,0 +1,44 @@
+<div class="container my-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="h4 mb-0">Facilities</h2>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert alert-danger" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="row g-3">
+      @for (i of [0,1,2,3,4,5]; track i) {
+        <div class="col-4">
+          <div class="card h-100 shadow-sm p-3 placeholder-glow">
+            <div class="d-flex align-items-center mb-3">
+              <div class="placeholder rounded-3 icon-ph"></div>
+              <div class="ms-3 w-50 placeholder title-ph"></div>
+            </div>
+            <div class="placeholder w-100 line-ph mb-2"></div>
+            <div class="badge rounded-pill bg-secondary placeholder chip-ph">&nbsp;</div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    @if (facilities().length === 0) {
+      <div class="text-center text-body-secondary py-5">
+        <div class="display-1 mb-2">🏢</div>
+        <div class="h5 mb-1 text-body">No facilities found</div>
+        <div>Once facilities are added, they’ll appear here.</div>
+      </div>
+    } @else {
+      <div class="row g-3">
+        @for (f of facilities(); track f.id) {
+          <div class="col-4">
+            <app-facility-card [facility]="f"></app-facility-card>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

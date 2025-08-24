@@ -1,0 +1,25 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 2rem;
+}
+
+.login-card {
+  max-width: 500px;
+  border-radius: 16px;
+}
+
+.form-control-lg {
+  padding: 1rem 1.25rem;
+}
+
+.btn-lg {
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+}
+
+.display-6 {
+  font-size: 2rem;
+}

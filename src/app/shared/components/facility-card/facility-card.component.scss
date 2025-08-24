@@ -1,0 +1,52 @@
+.facility-card {
+  position: relative;
+  padding: 16px;
+  background: #17181a;
+  border: 1px solid #25272b;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.28);
+  cursor: pointer;
+  min-height: 148px;
+  color: #eaeaea;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.facility-card:hover,
+.facility-card:focus {
+  transform: translateY(-2px);
+  border-color: #2f6fed;
+  box-shadow: 0 10px 24px rgba(47,111,237,.25);
+}
+
+.btn-icon {
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+  --bs-btn-border-color: #262a2f;
+  --bs-btn-bg: #0f1113;
+  --bs-btn-border-radius: 12px;
+  width: 44px; height: 44px;
+  display: inline-grid; place-items: center;
+  transition: background .2s ease, border-color .2s ease, transform .1s ease;
+  color: #dfe3eb;
+  border: 1px solid var(--bs-btn-border-color);
+  background: var(--bs-btn-bg);
+}
+.btn-icon:hover {
+  background: #13161a;
+  border-color: #2f6fed;
+  transform: translateY(-1px);
+}
+
+.address { color: #a7adb4; font-size: .93rem; line-height: 1.35; min-height: 1.35em; }
+
+.chip {
+  padding: 6px 10px;
+  font-size: .9rem;
+  background: #0f131a;
+  border: 1px solid #2a3342;
+  color: #d8e2f1;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: linear-gradient(180deg, #21d07a 0%, #1ab164 100%);
+  box-shadow: 0 0 0 2px rgba(33,208,122,.15);
+}

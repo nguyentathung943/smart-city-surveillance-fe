@@ -1,0 +1,27 @@
+<div class="container my-4 camera-card">
+  <h2 class="h5 mb-3">Camera Stream</h2>
+
+  @if (errorMessage()) {
+    <div class="alert alert-danger" role="alert">
+      {{ errorMessage() }}
+    </div>
+  } @else if (isOperator()) {
+    <button class="btn btn-primary mb-3" (click)="showReportIncidentPopupBtnClick()">Report Incident</button>
+
+    <app-report-incident-modal
+      [isOpen]="isShowReportIncidentPopup()"
+      [cameraId]="cameraId"
+      (closed)="onReportIncidentPopupClosed($event)">
+    </app-report-incident-modal>
+  }
+
+  <div class="video-wrap position-relative">
+    <video #video playsinline autoplay muted></video>
+    @if (isLoading()) {
+      <div class="overlay d-flex flex-column justify-content-center align-items-center">
+        <div class="spinner mb-2" aria-label="Loading stream"></div>
+        <div class="hint">Connecting…</div>
+      </div>
+    }
+  </div>
+</div>

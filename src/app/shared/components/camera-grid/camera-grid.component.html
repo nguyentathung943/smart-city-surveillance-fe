@@ -1,0 +1,25 @@
+<div class="container-fluid px-0 vh-100">
+  <div class="row g-0 h-100">
+    @for (c of cameras.slice(0,4); track trackById($index, c)) {
+      <div class="col-6 d-flex p-2">
+        <article
+          class="card camera-tile flex-fill d-flex flex-column"
+          (click)="openCamera(c)"
+          tabindex="0"
+          role="button"
+        >
+          <div class="tile-thumb d-flex align-items-center justify-content-center flex-grow-1 w-100">
+            <svg viewBox="0 0 48 48" class="icon" aria-hidden="true">
+              <rect x="6" y="14" width="28" height="20" rx="3"></rect>
+              <circle cx="20" cy="24" r="6"></circle>
+              <path d="M34 18l8-4v20l-8-4z"></path>
+            </svg>
+          </div>
+          <div class="tile-body p-2 w-100 text-center">
+            <div class="tile-title fw-semibold text-truncate" [title]="c.name">{{ c.name }}</div>
+          </div>
+        </article>
+      </div>
+    }
+  </div>
+</div>

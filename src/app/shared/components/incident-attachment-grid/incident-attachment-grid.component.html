@@ -1,0 +1,88 @@
+<!-- incidents/incident-attachment-gallery.component.html -->
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <h3 class="h6 mb-0">Attachments</h3>
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge text-bg-secondary">{{ items().length }}</span>
+      @if (isSecurityGuard()) {
+        <button class="btn btn-sm btn-primary" (click)="openUpload()">Upload</button>
+      }
+    </div>
+  </div>
+
+  <div class="card-body">
+    @if (error()) {
+      <div class="alert alert-danger mb-0">{{ error() }}</div>
+    } @else if (loading()) {
+      <div class="d-flex align-items-center gap-2 text-muted">
+        <div class="spinner-border spinner-border-sm" role="status"></div>
+        <span>Loading…</span>
+      </div>
+    } @else {
+      @if (items().length === 0) {
+        <div class="text-body-secondary">No attachments.</div>
+      } @else {
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Uploaded Date</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (a of items(); track a.id) {
+                <tr>
+                  <td>{{ a.id }}</td>
+                  <td class="text-truncate" style="max-width: 260px">{{ a.attachmentName }}</td>
+                  <td>{{ a.attachmentExtension }}</td>
+                  <td>{{ a.uploadedUtc | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+                  <td class="text-end">
+                    <button class="btn btn-sm btn-outline-primary" (click)="onViewAttachmentClick(a)">Open</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </div>
+</div>
+
+<!-- Upload Modal -->
+@if (uploadOpen() && isSecurityGuard()) {
+  <div class="modal fade show d-block" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Upload Attachment</h5>
+          <button type="button" class="btn-close" (click)="closeUpload()"></button>
+        </div>
+        <div class="modal-body">
+          @if (uploadErr()) {
+            <div class="alert alert-danger py-2">{{ uploadErr() }}</div>
+          }
+          <div class="mb-3">
+            <label for="file" class="form-label">Choose image/video (max 10MB)</label>
+            <input id="file" type="file" class="form-control"
+                   accept="image/*,video/*"
+                   (change)="onFile($event)" [disabled]="uploadBusy()">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" (click)="closeUpload()" [disabled]="uploadBusy()">Cancel</button>
+          <button class="btn btn-primary" type="button" (click)="submitUpload()" [disabled]="uploadBusy()">
+            @if (!uploadBusy()) { Upload } @else {
+              <span class="spinner-border spinner-border-sm me-2"></span>Uploading…
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show" (click)="closeUpload()"></div>
+}

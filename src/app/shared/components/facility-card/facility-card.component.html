@@ -1,0 +1,25 @@
+<article class="card facility-card h-100"
+         (click)="onOpenClick()"
+         (keydown)="onCardKeydown($event)"
+         tabindex="0"
+         role="button">
+
+  <button class="btn btn-icon mb-3"
+          type="button"
+          title="Open Facility"
+          (click)="onOpenClick($event)">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M3 21V5a2 2 0 0 1 2-2h7l6 5v13h-4v-6H7v6H3zM12 5v3h4"
+            fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <h3 class="h6 fw-semibold mb-1 text-truncate" [title]="facility.name">{{ facility.name }}</h3>
+  <div class="text-truncate address" [title]="facility.address">{{ facility.address }}</div>
+
+  <div class="badge chip rounded-pill mt-3 d-inline-flex align-items-center gap-2">
+    <span class="dot"></span>
+    {{ cameraCount }} camera{{ cameraCount === 1 ? '' : 's' }}
+  </div>
+</article>
